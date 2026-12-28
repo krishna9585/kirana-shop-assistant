@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mana Kirana AI</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">MK</div>
+        <div><h1>Mana Kirana</h1><p data-i18n="title">Smart Shop Assistant</p></div>
+      </div>
+      <div class="header-actions">
+        <div class="status" id="mcpStatus"><span class="status-dot"></span><span data-i18n="mcp_ready">MCP Ready</span></div>
+        <select id="languageSelect" aria-label="Response language">
+          <option value="en">English</option><option value="te">తెలుగు</option>
+          <option value="hi">हिन्दी</option><option value="ta">தமிழ்</option>
+        </select>
+        <button id="resetBtn" class="btn btn-outline" type="button" data-i18n="reset_button">Demo Reset</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="tool-strip" id="toolStrip" aria-label="MCP tools"></section>
+      <section class="dashboard" aria-label="Shop dashboard">
+        <article class="metric"><span data-i18n="today_sales">Today's Sales</span><strong id="todaySales">Rs0</strong></article>
+        <article class="metric warning"><span data-i18n="low_stock_label">Low Stock</span><strong id="lowStockCount">0</strong></article>
+        <article class="metric amber"><span data-i18n="expiring">Expiring Soon</span><strong id="expiryCount">0</strong></article>
+        <article class="metric"><span data-i18n="khata_outstanding">Khata Outstanding</span><strong id="khataOutstanding">Rs0</strong></article>
+      </section>
+
+      <section class="workspace">
+        <div class="chat-panel">
+          <div class="chat-header">
+            <div><strong data-i18n="chat_title">Kirana Assistant</strong><small id="modelStatus">Deterministic fallback</small></div>
+            <button id="stopSpeech" class="icon-btn" type="button" title="Stop speaking" aria-label="Stop speaking" data-i18n-title="stop_voice" data-i18n-aria="stop_voice">■</button>
+          </div>
+          <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+          <div class="quick-actions">
+            <button type="button" data-message="Bill 2 kg rice and 3 soaps" data-i18n="quick_bill">Bill Demo Rs225</button>
+            <button type="button" data-message="Check rice stock" data-i18n="quick_stock">Check Stock</button>
+            <button type="button" data-message="What products are running low?" data-i18n="quick_low">Low Stock</button>
+            <button type="button" data-message="What is today's sales?" data-i18n="quick_sales">Sales Summary</button>
+            <button type="button" data-message="Prepare supplier order for low-stock products" data-i18n="quick_supplier">Supplier Draft</button>
+            <button type="button" data-message="How much does Ramesh owe?" data-i18n="quick_khata">Khata Check</button>
+          </div>
+          <div class="composer">
+            <button id="photoBtn" class="icon-btn" type="button" title="Upload product photo" aria-label="Upload product photo" data-i18n-title="photo_button" data-i18n-aria="photo_button">▣</button>
+            <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+            <button id="micBtn" class="icon-btn" type="button" title="Start voice input" aria-label="Start voice input" data-i18n-title="voice_button" data-i18n-aria="voice_button">🎙</button>
+            <input id="messageInput" type="text" maxlength="1000" placeholder="Ask about stock, bills, khata..." aria-label="Message">
+            <button id="sendBtn" class="send-btn" type="button" aria-label="Send" data-i18n-aria="send">➤</button>
+          </div>
+        </div>
+
+        <aside class="side-panel">
+          <div class="panel-card">
+            <div class="panel-title"><h2 data-i18n="stock_overview">Stock Overview</h2><button id="refreshBtn" type="button" data-i18n="refresh">Refresh</button></div>
+            <div id="stockList" class="stock-list"></div>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <dialog id="resetDialog">
+    <h3 data-i18n="confirm_reset">Reset demo data?</h3><p data-i18n="reset_details">This restores 20 products and clears sales and khata.</p>
+    <div class="dialog-actions"><button id="cancelReset" type="button" data-i18n="cancel">Cancel</button><button id="confirmReset" class="danger" type="button" data-i18n="reset_button">Reset</button></div>
+  </dialog>
+  <script src="/app.js"></script>
+</body>
+</html>
